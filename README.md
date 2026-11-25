@@ -22,6 +22,17 @@ and 12 pt something else on the Persian side; python-docx's `font.size` and `bol
 but matter to search, the table of contents index and plagiarism checkers: Arabic `ي` for `ی`, a space instead of a half-space in `می شود`, `٤٥٦` next to `۴۵۶`. `payanlint` reads
 the file the way Word does and lists these in one report, so you fix them before the supervisor or the graduate school finds them.
 
+## Choose the right tool for your thesis
+
+Keep the original Word file. Use each tool for the issue it is designed to find:
+
+- **payanlint**: Detect typing and Word formatting issues; start with a report and fix safe text issues only in a copy.
+- [arjaa](https://github.com/mrzroot/arjaa): Check links from in-text mentions to captions and bibliography entries; reports only.
+- [vazhgun](https://github.com/mrzroot/vazhgun): Find bidirectional display issues around numbers, punctuation, paragraphs and tables; optional fixes write a copy.
+- [neveshtar](https://github.com/mrzroot/neveshtar): Flag spoken or template-like Persian phrasing; suggested edits can be reviewed as tracked changes.
+
+One possible order: check references and text direction first, then review the writing and formatting. Review any fixed copies in Word before replacing the original.
+
 ## 📦 Install
 
 Python 3.9+, no dependencies. Tested on Linux only.
