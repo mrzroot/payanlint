@@ -2,6 +2,8 @@
 styles, fields (page numbers, SEQ results), headers/footers and every other part are copied byte for byte."""
 from __future__ import annotations
 
+import io
+from pathlib import Path
 import zipfile
 from collections import Counter
 from typing import Dict, Iterable
@@ -16,7 +18,7 @@ DEFAULT_CATS = ("arabic-letters", "arabic-digits", "zwnj", "punct", "spaces", "q
 def fix_docx(src: str, dst: str, digits: str = "keep", skip: Iterable[str] = ()) -> Dict[str, int]:
     cats = set(DEFAULT_CATS) - set(skip)
     doc = read_docx(src)
-    zin = zipfile.ZipFile(src)
+    zin = zipfile.ZipFile(io.BytesIO(Path(src).read_bytes()))  # in memory: no handle left open (Windows locks open files)
     xml = zin.read("word/document.xml").decode("utf-8")
     spans = paragraph_spans(xml)
     if len(spans) != len(doc.paragraphs):
